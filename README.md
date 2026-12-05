@@ -290,6 +290,9 @@ Go through this before and after every commit. AI assistants working on this rep
 | `/amenities` | `app/amenities/page.tsx` | Amenities |
 | `/units` | `app/units/page.tsx` | All units, with details pop-up, availability and lease application |
 | `/gallery` | `app/gallery/page.tsx` | Filterable photo gallery: the property's areas (ticked by default) and day trips from the blog (unticked by default) |
+| `/guidebook` | `app/guidebook/page.tsx` | Guest guidebook (arrival, Wi-Fi, house rules, things to do, check-out). Hospitable's **Guidebook** link (`%guidebook%`) |
+| `/rental-agreement` | `app/rental-agreement/page.tsx` | Short-term rental agreement (direct bookings: full refund 5+ days before check-in). Hospitable's **Rental Agreement** link (`%rental_agreement%`) |
+| `/extras` | `app/extras/page.tsx` | Add-ons: airport ride, tours, day trips, cleaning, extensions, monthly leases, with live ride prices. Hospitable's **Upsell** link (`%upsell%`) |
 | `/faq` | `app/faq/page.tsx` | Frequently asked questions |
 | `/contact` | `app/contact/page.tsx` | Contact form |
 | `/rides` | `app/rides/page.tsx` | Rides: local destinations with card payment (same as `/transport`), Puerto Escondido transfers and beach packages. `/tours` redirects here. `/rides?book=<destination id>` (e.g. `?book=llano_grande`) opens that destination's booking pop-up directly. |
@@ -407,6 +410,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `blog/BlogPostCard.tsx` | Post teaser card (photo, date, title, intro), light or dark |
 | `blog/BlogLatestModal.tsx` | Home page pop-up with the latest post |
 | `blog/BlogIndex.tsx`, `blog/BlogArchive.tsx`, `blog/BlogPageShell.tsx` | The /blog page (search box and archive on the left, posts or search results on the right), the collapsible year/month archive, and the light reading layout for blog pages |
+| `guest/GuestResourcePage.tsx`, `guest/GuestExtras.tsx` | The guidebook and rental agreement pages (from `data/guestInfo.ts`), and the extras page |
 | `blog/BlogPostNav.tsx` | Previous/next post links |
 | `blog/InlineText.tsx` | Safe **bold** and [link](/path) rendering for post text: no raw HTML, same-site or https links only |
 | `PhoneInput.tsx` | Phone field with a country dial-code picker, defaulting to the visitor's country (by IP). Used by the lease form, the "Book directly" pop-up and the transport booking pop-up |
@@ -457,6 +461,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `data/blog.ts` | **Every blog post** (bilingual text, photos, date). Adding an entry publishes a post |
 | `data/units.ts` | **Single source of truth** for units: names, rates, capacity, Airbnb links, lease tiers |
 | `data/gallery.ts` | Gallery images and categories (property areas and day trips), and the grid thumbnail for each trip photo |
+| `data/guestInfo.ts` | **House rules, "good to know" notes, check-in/out times, and the guidebook and rental agreement text** (EN/ES). The home page, `/book`, `/guidebook` and `/rental-agreement` all read from it |
 | `data/attractions.ts` | Things to do near the property |
 | `data/countryCodes.ts` | Phone country codes |
 | `types/guest-portal.ts` | Portal session, reservation, request and section types |

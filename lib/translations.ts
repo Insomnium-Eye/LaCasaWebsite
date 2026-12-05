@@ -203,20 +203,9 @@ export const translations = {
       note3: "Digital access code sent by email with reservation confirmation.",
       propertyNotes: {
         title: "Good to know",
-        parking: "Rentals are private, but the parking area is shared. The office space (12 ft from Bungalow 1) is home to one of the hosts.",
-        pets: "Two cats and one small French poodle live on the property and roam freely, but never enter the rentals. Tenants are expected to treat them kindly.",
-        wildlife: "Local wildlife includes squirrels, occasional possums, frogs, lizards, and harmless spiders. Tenants are expected to respect them.",
-        entireHouse: "When booking the entire house, both hosts and all pets vacate for the full duration of your stay.",
       },
       discountsTitle: "Monthly Rates (12-month lease)",
       rulesTitle: "House Rules",
-      rule: {
-        noSmoking: "No smoking anywhere on the property.",
-        noParties: "No parties or large gatherings.",
-        extraGuest: "Additional occupants must be disclosed and agreed upon before signing.",
-        beRespectful: "Be respectful of the hosts, other tenants, wildlife, and their space.",
-        camera: "There is a security camera at the front gate.",
-      },
       deposit: {
         title: "Deposit Summary",
         security: "Security Deposit",
@@ -824,20 +813,9 @@ export const translations = {
       note3: "Código de acceso digital enviado por correo electrónico con la confirmación.",
       propertyNotes: {
         title: "Bueno saberlo",
-        parking: "Los alojamientos son privados, pero el estacionamiento es compartido. La oficina (a 3.7 m del Bungalow 1) es el hogar de uno de los anfitriones.",
-        pets: "Dos gatos y un pequeño caniche francés viven en la propiedad y deambulan libremente, pero nunca entran a los alojamientos. Se espera que los inquilinos los traten con amabilidad.",
-        wildlife: "La fauna local incluye ardillas, zarigüeyas ocasionales, ranas, lagartijas y arañas inofensivas. Se espera que los inquilinos las respeten.",
-        entireHouse: "Al reservar la casa completa, ambos anfitriones y todas las mascotas desalojan durante el tiempo reservado.",
       },
       discountsTitle: "Tarifas Mensuales (contrato de 12 meses)",
       rulesTitle: "Reglas de la Casa",
-      rule: {
-        noSmoking: "No se permite fumar en ninguna parte de la propiedad.",
-        noParties: "No se permiten fiestas ni reuniones numerosas.",
-        extraGuest: "Los ocupantes adicionales deben declararse y acordarse antes de firmar el contrato.",
-        beRespectful: "Sé respetuoso con los anfitriones, otros inquilinos, la fauna y sus espacios.",
-        camera: "Hay una cámara de seguridad en la puerta principal.",
-      },
       deposit: {
         title: "Resumen de Depósitos",
         security: "Depósito de Seguridad",

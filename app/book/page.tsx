@@ -7,6 +7,7 @@ import { useLanguage } from "../../contexts/LanguageContext";
 import BackgroundSlideshow from "../../components/BackgroundSlideshow";
 import LeaseApplicationForm from "../../components/LeaseApplicationForm";
 import useUsdToMxn from "../../hooks/useUsdToMxn";
+import { GOOD_TO_KNOW, HOUSE_RULES } from "../../data/guestInfo";
 
 /** Sidebar names for each unit: [English, Spanish]. */
 const UNIT_LABELS: Record<string, [string, string]> = {
@@ -154,20 +155,28 @@ export default function BookPage() {
             <div className="rounded-4xl border border-slate-700 bg-[#241a13]/90 p-6 shadow-sm shadow-black/10">
               <p className="text-sm uppercase tracking-[0.24em] text-slate-300">{t("book.rulesTitle")}</p>
               <ul className="mt-4 space-y-3 text-slate-200 text-sm">
-                <li className="flex gap-2"><span>🚭</span><span>{t("book.rule.noSmoking")}</span></li>
-                <li className="flex gap-2"><span>🎉</span><span>{t("book.rule.noParties")}</span></li>
-                <li className="flex gap-2"><span>👥</span><span>{t("book.rule.extraGuest")}</span></li>
-                <li className="flex gap-2"><span>🌿</span><span>{t("book.rule.beRespectful")}</span></li>
-                <li className="flex gap-2"><span>📷</span><span>{t("book.rule.camera")}</span></li>
+                {HOUSE_RULES.map((rule) => (
+                  <li key={rule.emoji} className="flex gap-2"><span>{rule.emoji}</span><span>{rule.text[language === "es" ? "es" : "en"]}</span></li>
+                ))}
               </ul>
             </div>
 
             <div className="rounded-4xl border border-slate-700 bg-[#241a13]/90 p-6 shadow-sm shadow-black/10">
               <p className="text-sm uppercase tracking-[0.24em] text-slate-300">{t("book.propertyNotes.title")}</p>
               <ul className="mt-4 space-y-3 text-slate-300 text-sm">
-                <li className="flex gap-2"><span>🅿️</span><span>{t("book.propertyNotes.parking")}</span></li>
-                <li className="flex gap-2"><span>🐾</span><span>{t("book.propertyNotes.pets")}</span></li>
+                {GOOD_TO_KNOW.slice(0, 2).map((note) => (
+                  <li key={note.emoji} className="flex gap-2"><span>{note.emoji}</span><span>{note.text[language === "es" ? "es" : "en"]}</span></li>
+                ))}
               </ul>
+              <p className="mt-4 text-sm">
+                <Link href="/rental-agreement" className="text-terracotta underline underline-offset-2">
+                  {language === "es" ? "Contrato de hospedaje" : "Rental agreement"}
+                </Link>
+                {" · "}
+                <Link href="/guidebook" className="text-terracotta underline underline-offset-2">
+                  {language === "es" ? "Guía para huéspedes" : "Guest guidebook"}
+                </Link>
+              </p>
             </div>
           </aside>
         </div>

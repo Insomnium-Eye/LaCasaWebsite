@@ -15,6 +15,7 @@ import BlogPostCard from "../components/blog/BlogPostCard";
 import BlogLatestModal from "../components/blog/BlogLatestModal";
 import { getLatestPost } from "../lib/blog";
 import { useLanguage } from "../contexts/LanguageContext";
+import { GOOD_TO_KNOW } from "../data/guestInfo";
 
 export default function HomePage() {
   const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
@@ -173,14 +174,12 @@ export default function HomePage() {
           {t('book.propertyNotes.title')}
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-3xl border border-slate-700 bg-[#241a13]/90 p-5 flex gap-3 text-sm text-slate-300">
-            <span className="text-lg shrink-0">🅿️</span>
-            <p>{t('book.propertyNotes.parking')}</p>
-          </div>
-          <div className="rounded-3xl border border-slate-700 bg-[#241a13]/90 p-5 flex gap-3 text-sm text-slate-300">
-            <span className="text-lg shrink-0">🐾</span>
-            <p>{t('book.propertyNotes.pets')}</p>
-          </div>
+          {GOOD_TO_KNOW.slice(0, 2).map((note) => (
+            <div key={note.emoji} className="rounded-3xl border border-slate-700 bg-[#241a13]/90 p-5 flex gap-3 text-sm text-slate-300">
+              <span className="text-lg shrink-0">{note.emoji}</span>
+              <p>{note.text[es ? 'es' : 'en']}</p>
+            </div>
+          ))}
         </div>
       </section>
 

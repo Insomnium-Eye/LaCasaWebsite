@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { getStripe } from '@/lib/stripe';
 import { verifyGuestJWT } from '@/lib/guest-auth';
 import { getReservationById } from '@/lib/supabase-helpers';
-import { MAX_PASSENGERS, getDestination, tripPriceMxn } from '@/lib/transportPricing';
+import { MAX_PASSENGERS, getDestination, isTour, tripPriceMxn } from '@/lib/transportPricing';
 
 // Oaxaca has been on fixed UTC-6 since Mexico dropped DST in 2022.
 const OAXACA_UTC_OFFSET = '-06:00';
@@ -77,8 +77,10 @@ export async function POST(request: NextRequest) {
     guest = { name: body.name, email: body.email, phone: body.phone, reservationId: '' };
   }
 
-  const priceMxn = tripPriceMxn(destination, body.roundTrip, body.passengers);
-  const tripLabel = body.roundTrip ? 'Round trip' : 'One way';
+  // Tours are always round trips, whatever the form sent.
+  const roundTrip = isTour(destination) || body.roundTrip;
+  const priceMxn = tripPriceMxn(destination, roundTrip, body.passengers);
+  const tripLabel = isTour(destination) ? 'Tour (round trip)' : roundTrip ? 'Round trip' : 'One way';
   const origin = new URL(request.url).origin;
 
   try {
@@ -107,7 +109,7 @@ export async function POST(request: NextRequest) {
         destinationName: destination.name.en,
         datetime: body.datetime,
         passengers: String(body.passengers),
-        roundTrip: String(body.roundTrip),
+        roundTrip: String(roundTrip),
         priceMxn: String(priceMxn),
         guestName: guest.name,
         guestEmail: guest.email,

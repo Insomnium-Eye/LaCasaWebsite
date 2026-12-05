@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "../contexts/LanguageContext";
-import { GALLERY_CATEGORIES, GalleryCategory, getGalleryImages } from "../data/gallery";
+import { GALLERY_DEFAULT_CATEGORIES, GalleryCategory, galleryThumb, getGalleryImages } from "../data/gallery";
 import GalleryFilters, { toggleInSet } from "./GalleryFilters";
 
 interface GalleryModalProps {
@@ -17,7 +17,7 @@ export default function GalleryModal({ images: fixedImages, initialIndex = 0, on
   const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [view, setView] = useState<"single" | "grid">("single");
-  const [selected, setSelected] = useState<Set<GalleryCategory>>(() => new Set(GALLERY_CATEGORIES));
+  const [selected, setSelected] = useState<Set<GalleryCategory>>(() => new Set(GALLERY_DEFAULT_CATEGORIES));
   const filterable = !fixedImages;
   const images = useMemo(() => fixedImages ?? getGalleryImages(selected), [fixedImages, selected]);
 
@@ -28,14 +28,18 @@ export default function GalleryModal({ images: fixedImages, initialIndex = 0, on
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        // Captured first and stopped, so Escape closes only this pop-up, not one underneath it.
+        e.stopPropagation();
+        onClose();
+      }
       if (view === "single" && images.length) {
         if (e.key === "ArrowLeft") setActiveIndex((p) => (p - 1 + images.length) % images.length);
         if (e.key === "ArrowRight") setActiveIndex((p) => (p + 1) % images.length);
       }
     };
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
+    document.addEventListener("keydown", handleKey, true);
+    return () => document.removeEventListener("keydown", handleKey, true);
   }, [onClose, view, images.length]);
 
   if (!filterable && !images.length) return null;
@@ -160,7 +164,7 @@ export default function GalleryModal({ images: fixedImages, initialIndex = 0, on
                 }`}
               >
                 <Image
-                  src={src}
+                  src={galleryThumb(src)}
                   alt={`Gallery image ${i + 1}`}
                   fill
                   className="object-cover"

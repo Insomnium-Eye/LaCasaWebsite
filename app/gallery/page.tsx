@@ -6,11 +6,11 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import BackgroundSlideshow from '../../components/BackgroundSlideshow';
 import GalleryModal from '../../components/GalleryModal';
 import GalleryFilters, { toggleInSet } from '../../components/GalleryFilters';
-import { GALLERY_CATEGORIES, GalleryCategory, getGalleryImages } from '../../data/gallery';
+import { GALLERY_DEFAULT_CATEGORIES, GalleryCategory, galleryThumb, getGalleryImages } from '../../data/gallery';
 
 export default function GalleryPage() {
   const { t } = useLanguage();
-  const [selected, setSelected] = useState<Set<GalleryCategory>>(() => new Set(GALLERY_CATEGORIES));
+  const [selected, setSelected] = useState<Set<GalleryCategory>>(() => new Set(GALLERY_DEFAULT_CATEGORIES));
   const [modalIndex, setModalIndex] = useState<number | null>(null);
 
   const visibleImages = useMemo(() => getGalleryImages(selected), [selected]);
@@ -48,7 +48,7 @@ export default function GalleryPage() {
               className="group overflow-hidden rounded-4xl bg-[#241a13]/90 p-3 shadow-sm shadow-black/10 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <img
-                src={src}
+                src={galleryThumb(src)}
                 alt={`Gallery image ${i + 1}`}
                 loading="lazy"
                 className="h-60 w-full rounded-3xl object-cover transition group-hover:opacity-90"

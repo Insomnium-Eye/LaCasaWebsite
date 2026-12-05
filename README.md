@@ -103,7 +103,7 @@ Airbnb / Vrbo ◀──sync──▶ Hospitable ──API──▶ lib/hospitabl
 All card handling happens on **Stripe-hosted pages**. Card numbers never reach our servers or database.
 
 - **Direct stays.** See [Nightly prices and direct bookings](#nightly-prices-and-direct-bookings). The payment form is Stripe's own, embedded in the pop-up (Embedded Checkout), so card numbers still never reach our servers.
-- **Transport trips.** `/api/transport/checkout` works out the price **on the server** from `lib/transportPricing.ts`, then opens a Stripe Checkout session. Fares are distance-based (the 15 km airport run at 500 MXN sets the per-km rate) and step up by group size: 1–2 passengers pay the base fare, 3–4 pay +16%, 5–6 pay +30% (6 is the maximum) (the same steps as the Puerto Escondido rates). Round trips are two legs with 10% off. When the webhook confirms payment, the trip is recorded and confirmation emails go out.
+- **Transport trips.** `/api/transport/checkout` works out the price **on the server** from `lib/transportPricing.ts`, then opens a Stripe Checkout session. Fares are distance-based (the 15 km airport run at 500 MXN sets the per-km rate) and step up by group size: 1–2 passengers pay the base fare, 3–4 pay +16%, 5–6 pay +30% (6 is the maximum) (the same steps as the Puerto Escondido rates). Round trips are two legs with 10% off. A destination can copy another's fares (`priceAs`: Atzompa is priced like Monte Albán). **Tours** (`tour`, e.g. Atzompa + Monte Albán with a lunch stop) are always round trips, priced as their `priceAs` round trip plus a flat extra (`COMBO_TOUR_EXTRA_MXN`, 200 MXN ≈ $10 USD); the server forces the round trip whatever the form sends. When the webhook confirms payment, the trip is recorded and confirmation emails go out.
 - **Tenant rent.** The admin adds a tenant at `/admin/tenants`, and the tenant receives a permanent signed link. That link opens Stripe Checkout in "setup" mode to save a card. The webhook then creates a subscription that charges on the first rent date's day of the month (1–28, chosen when adding the tenant) at 09:00 Oaxaca time, and cancels itself after the lease's last month. The same link later opens Stripe's billing portal so the tenant can update their card.
 - **Webhook.** `/api/stripe/webhook` verifies Stripe's signature on every event. It must be subscribed to `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed` and `customer.subscription.deleted`.
 
@@ -166,12 +166,13 @@ Anything prefixed `NEXT_PUBLIC_` can end up in the browser. **Secrets must never
 
 ## Publishing a blog post
 
-The blog is updated weekly. Every post is an entry in [`data/blog.ts`](data/blog.ts); the home page pop-up, `/blog`, the archive and previous/next links all update from it automatically.
+The blog is updated weekly. Every post is an entry in [`data/blog.ts`](data/blog.ts); the home page pop-up, `/blog`, the archive (collapsible years and months), the search and previous/next links all update from it automatically.
 
-1. **Photos:** resize to 2000 px on the long edge, strip all metadata (phone photos contain GPS), and save in `public/imgs/blog/<slug>/` with descriptive filenames. Use only photos you took or have permission to use.
+1. **Photos:** resize to 2000 px on the long edge, strip all metadata (phone photos contain GPS), and save in `public/imgs/blog/<slug>/` with descriptive filenames. Use only photos you took or have permission to use. Never commit the full-size originals (a post's set is often hundreds of MB): keep them outside the repo, or add their folder to `.gitignore` as was done for `public/imgs/Atzompa/`.
 2. **Post:** add an entry to `BLOG_POSTS` in `data/blog.ts` with a new `slug`, the publication `date` (`YYYY-MM-DD`), and English and Spanish text, alt text and captions. Text supports `**bold**` and `[links](/rides?book=…)` only.
-3. **Sitemap:** add `/blog/<slug>` to `public/sitemap.xml`.
-4. **Check and publish:** follow the [Commit checklist](#commit-checklist). The newest date becomes the home page's latest post.
+3. **Trip gallery (optional):** for the post's "View all photos" pop-up and the `/gallery` filter, resize the whole set to 1600 px (metadata stripped) as `public/imgs/gallery/<slug>/<slug>-01.jpg …`, with 640 px copies in `thumbs/`. Then add a category in `data/gallery.ts` (unticked by default, with English and Spanish labels in `gallery.filters`) and set `gallery:` on the post.
+4. **Sitemap:** add `/blog/<slug>` to `public/sitemap.xml`.
+5. **Check and publish:** follow the [Commit checklist](#commit-checklist). The newest date becomes the home page's latest post.
 
 Never change a published post's `slug`: it's the post's permanent address.
 
@@ -288,7 +289,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `/about` | `app/about/page.tsx` | About the property |
 | `/amenities` | `app/amenities/page.tsx` | Amenities |
 | `/units` | `app/units/page.tsx` | All units, with details pop-up, availability and lease application |
-| `/gallery` | `app/gallery/page.tsx` | Filterable photo gallery |
+| `/gallery` | `app/gallery/page.tsx` | Filterable photo gallery: the property's areas (ticked by default) and day trips from the blog (unticked by default) |
 | `/faq` | `app/faq/page.tsx` | Frequently asked questions |
 | `/contact` | `app/contact/page.tsx` | Contact form |
 | `/rides` | `app/rides/page.tsx` | Rides: local destinations with card payment (same as `/transport`), Puerto Escondido transfers and beach packages. `/tours` redirects here. `/rides?book=<destination id>` (e.g. `?book=llano_grande`) opens that destination's booking pop-up directly. |
@@ -382,7 +383,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `NightlyPrice.tsx` | A unit's current nightly price (live from Hospitable) |
 | `StayBookingButtons.tsx`, `StayBookingModal.tsx` | "Book directly" + Airbnb buttons; booking form with live price, then Stripe's payment form in the pop-up |
 | `EntireHomeCard.tsx` | "Rent the entire home" card |
-| `GalleryModal.tsx`, `GalleryFilters.tsx` | Photo viewer and category filters |
+| `GalleryModal.tsx`, `GalleryFilters.tsx` | Photo viewer and category filters. Blog posts open the viewer with only that trip's photos |
 | `ContactModal.tsx` | Contact form pop-up |
 | `LeaseApplicationForm.tsx`, `LeaseApplicationModal.tsx` | Long-term lease application (MXN rates, deposit, USD conversion) |
 | `IdVerification.tsx` | ID photo upload and check; only used by the unlinked `/booking` page |
@@ -405,7 +406,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `blog/BlogPostContent.tsx` | Renders a full post (date, title, intro, photos, body, booking box, previous/next). Used by the post page and the home pop-up |
 | `blog/BlogPostCard.tsx` | Post teaser card (photo, date, title, intro), light or dark |
 | `blog/BlogLatestModal.tsx` | Home page pop-up with the latest post |
-| `blog/BlogIndex.tsx`, `blog/BlogArchive.tsx`, `blog/BlogPageShell.tsx` | The /blog page, the archive list, and the light reading layout for blog pages |
+| `blog/BlogIndex.tsx`, `blog/BlogArchive.tsx`, `blog/BlogPageShell.tsx` | The /blog page (search box and archive on the left, posts or search results on the right), the collapsible year/month archive, and the light reading layout for blog pages |
 | `blog/BlogPostNav.tsx` | Previous/next post links |
 | `blog/InlineText.tsx` | Safe **bold** and [link](/path) rendering for post text: no raw HTML, same-site or https links only |
 | `PhoneInput.tsx` | Phone field with a country dial-code picker, defaulting to the visitor's country (by IP). Used by the lease form, the "Book directly" pop-up and the transport booking pop-up |
@@ -434,7 +435,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `email.ts` | `ADMIN_EMAIL` (the business inbox for all admin notifications) and `EMAIL_FROM` (the sender) |
 | `rent.ts` | Rent schedule maths, tenant link tokens, admin-code check, `escapeHtml` and `emailRow` for emails, money formatting |
 | `rentWebhook.ts` | Stripe rent events: create subscription, record invoices, lease end |
-| `blog.ts` | Blog helpers: posts newest first, latest post, previous/next, archive, date formatting |
+| `blog.ts` | Blog helpers: posts newest first, latest post, previous/next, archive, keyword search (both languages, accents ignored), date formatting |
 | `currency.ts` | MXN/USD price formatting |
 | `date.ts` | Date formatting; stay-date maths (`addDays`, `nightsBetween`, `oaxacaToday`, cleaning buffer) |
 | `translations.ts` | All English and Spanish site text |
@@ -455,7 +456,7 @@ Go through this before and after every commit. AI assistants working on this rep
 | `contexts/LanguageContext.tsx` | EN/ES language state and `t()` translation function |
 | `data/blog.ts` | **Every blog post** (bilingual text, photos, date). Adding an entry publishes a post |
 | `data/units.ts` | **Single source of truth** for units: names, rates, capacity, Airbnb links, lease tiers |
-| `data/gallery.ts` | Gallery images and categories |
+| `data/gallery.ts` | Gallery images and categories (property areas and day trips), and the grid thumbnail for each trip photo |
 | `data/attractions.ts` | Things to do near the property |
 | `data/countryCodes.ts` | Phone country codes |
 | `types/guest-portal.ts` | Portal session, reservation, request and section types |

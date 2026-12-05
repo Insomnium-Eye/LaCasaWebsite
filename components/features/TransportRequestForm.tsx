@@ -5,7 +5,7 @@ import { GuestSession } from '@/types/guest-portal';
 import { useLanguage } from '@/contexts/LanguageContext';
 import useUsdToMxn from '@/hooks/useUsdToMxn';
 import DateInput from '@/components/DateInput';
-import { MAX_PASSENGERS, TRANSPORT_DESTINATIONS, formatMxnWithUsd, getDestination, oneWayPriceMxn, tripPriceMxn } from '@/lib/transportPricing';
+import { MAX_PASSENGERS, TRANSPORT_DESTINATIONS, formatMxnWithUsd, getDestination, isTour, oneWayPriceMxn, tripPriceMxn } from '@/lib/transportPricing';
 import { startTransportCheckout } from '@/lib/transportCheckout';
 
 interface TransportRequestFormProps {
@@ -49,8 +49,10 @@ const TransportRequestForm = ({ session, prefill, onPrefillConsumed }: Transport
   const maxDatetime = session.checkOut.slice(0, 10) + 'T23:59';
 
   const selectedDest = getDestination(destinationId);
+  const tour = selectedDest ? isTour(selectedDest) : false;
+  const isRoundTrip = tour || roundTrip;
   const oneWayMxn = selectedDest ? oneWayPriceMxn(selectedDest, passengers) : 0;
-  const totalMxn = selectedDest ? tripPriceMxn(selectedDest, roundTrip, passengers) : 0;
+  const totalMxn = selectedDest ? tripPriceMxn(selectedDest, isRoundTrip, passengers) : 0;
   const formatPrice = (mxn: number) => formatMxnWithUsd(mxn, language, rate);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -61,7 +63,7 @@ const TransportRequestForm = ({ session, prefill, onPrefillConsumed }: Transport
     setCancelled(false);
 
     const checkoutError = await startTransportCheckout(
-      { destinationId: selectedDest.id, datetime, passengers, roundTrip, notes: notes || undefined, language },
+      { destinationId: selectedDest.id, datetime, passengers, roundTrip: isRoundTrip, notes: notes || undefined, language },
       session.token
     );
     // On success the browser is already navigating to Stripe, so keep the spinner.
@@ -93,7 +95,7 @@ const TransportRequestForm = ({ session, prefill, onPrefillConsumed }: Transport
             <option value="">{t('portal.transportRequest.selectDestination')}</option>
             {TRANSPORT_DESTINATIONS.map((dest) => (
               <option key={dest.id} value={dest.id}>
-                {dest.emoji} {dest.name[language === 'es' ? 'es' : 'en']} — {formatPrice(oneWayPriceMxn(dest, passengers))} · {dest.duration[language === 'es' ? 'es' : 'en']}
+                {dest.emoji} {dest.name[language === 'es' ? 'es' : 'en']} — {formatPrice(isTour(dest) ? tripPriceMxn(dest, true, passengers) : oneWayPriceMxn(dest, passengers))} · {dest.duration[language === 'es' ? 'es' : 'en']}
               </option>
             ))}
           </select>
@@ -151,9 +153,9 @@ const TransportRequestForm = ({ session, prefill, onPrefillConsumed }: Transport
             <label className="flex items-center gap-2 h-10 px-4 border-2 border-gray-300 rounded-lg bg-gray-50 cursor-pointer">
               <input
                 type="checkbox"
-                checked={roundTrip}
+                checked={isRoundTrip}
                 onChange={(e) => setRoundTrip(e.target.checked)}
-                disabled={loading}
+                disabled={loading || tour}
                 className="w-4 h-4"
               />
               <span className="text-sm select-none">{t('portal.transportRequest.roundTrip')}</span>
@@ -180,7 +182,7 @@ const TransportRequestForm = ({ session, prefill, onPrefillConsumed }: Transport
         {/* Price Preview */}
         {selectedDest && (
           <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 space-y-1">
-            {roundTrip ? (
+            {isRoundTrip && !tour ? (
               <>
                 <div className="flex justify-between text-sm text-gray-700">
                   <span>{t('portal.transportRequest.oneWayX2')}</span>

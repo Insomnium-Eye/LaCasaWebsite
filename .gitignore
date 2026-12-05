@@ -9,3 +9,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .vercel
+
+# Original full-size photos dropped in for blog posts. Only the resized,
+# metadata-free copies in public/imgs/blog/<slug>/ belong in the repo.
+/public/imgs/Atzompa/
+/public/imgs/Llano Grande/

@@ -1,6 +1,22 @@
-export type GalleryCategory = 'exterior' | 'mainRoom' | 'bungalow1' | 'bungalow2';
+export type GalleryCategory = 'exterior' | 'mainRoom' | 'bungalow1' | 'bungalow2' | 'llanoGrande' | 'atzompa';
 
-export const GALLERY_CATEGORIES: GalleryCategory[] = ['exterior', 'mainRoom', 'bungalow1', 'bungalow2'];
+/** The property itself: shown by default. */
+export const GALLERY_PROPERTY_CATEGORIES: GalleryCategory[] = ['exterior', 'mainRoom', 'bungalow1', 'bungalow2'];
+/** Day trips from the blog: listed as filters but unticked by default. */
+export const GALLERY_TRIP_CATEGORIES: GalleryCategory[] = ['llanoGrande', 'atzompa'];
+export const GALLERY_CATEGORIES: GalleryCategory[] = [...GALLERY_PROPERTY_CATEGORIES, ...GALLERY_TRIP_CATEGORIES];
+export const GALLERY_DEFAULT_CATEGORIES: GalleryCategory[] = GALLERY_PROPERTY_CATEGORIES;
+
+/**
+ * A trip's photos in public/imgs/gallery/<folder>/: <folder>-01.jpg ... (1600 px, no
+ * metadata), each with a 640 px copy in thumbs/ for grids.
+ */
+const tripPhotos = (folder: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/imgs/gallery/${folder}/${folder}-${String(i + 1).padStart(2, '0')}.jpg`);
+
+/** The small grid version of a gallery photo (trip photos have one; property photos are used as-is). */
+export const galleryThumb = (src: string) =>
+  src.startsWith('/imgs/gallery/') ? src.replace(/\/([^/]+)$/, '/thumbs/$1') : src;
 
 export const GALLERY_IMAGES: Record<GalleryCategory, string[]> = {
   exterior: [
@@ -44,6 +60,8 @@ export const GALLERY_IMAGES: Record<GalleryCategory, string[]> = {
     '/imgs/Bungalow2/Table1.jpg',
     '/imgs/Bungalow2/QqWao.jpg',
   ],
+  llanoGrande: tripPhotos('llano-grande', 35),
+  atzompa: tripPhotos('atzompa', 76),
 };
 
 export const getGalleryImages = (selected: Set<GalleryCategory>) =>

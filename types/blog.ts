@@ -37,4 +37,6 @@ export interface BlogPost {
   intro: Bilingual;
   hero: BlogImage;
   blocks: BlogBlock[];
+  /** Every photo from the trip (from data/gallery.ts), shown in the post's photo gallery pop-up. */
+  gallery?: string[];
 }

@@ -1,4 +1,5 @@
 import { BlogPost } from '@/types/blog';
+import { GALLERY_IMAGES } from '@/data/gallery';
 
 /**
  * All blog posts. To publish a new one, add an entry here (any order; the site
@@ -7,11 +8,292 @@ import { BlogPost } from '@/types/blog';
  */
 
 const LLANO = '/imgs/blog/llano-grande';
+const ATZOMPA = '/imgs/blog/atzompa';
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'atzompa',
+    date: '2026-12-04',
+    gallery: GALLERY_IMAGES.atzompa,
+    title: {
+      en: 'Atzompa: A Zapotec Hilltop City Above the Valley',
+      es: 'Atzompa: una ciudad zapoteca en lo alto del valle',
+    },
+    description: {
+      en: 'Ball courts, stone stairways and huge views over the Oaxaca valley: a quiet morning at the Atzompa archaeological site, close to the city.',
+      es: 'Juegos de pelota, escalinatas de piedra y grandes vistas del valle de Oaxaca: una mañana tranquila en la zona arqueológica de Atzompa, cerca de la ciudad.',
+    },
+    intro: {
+      en: "Everyone has heard of Monte Albán. Fewer people know that on the next hilltop to the north, a short drive away, there's another Zapotec city with ball courts, plazas and stairways, and often almost nobody else walking through it. Atzompa is quiet, sunny and wide open, with some of the best views of the Oaxaca valley we know. We spent a morning there this week.",
+      es: 'Todo el mundo ha oído de Monte Albán. Menos gente sabe que en el siguiente cerro hacia el norte, a poca distancia, hay otra ciudad zapoteca con juegos de pelota, plazas y escalinatas, y casi siempre con muy poca gente caminando por ahí. Atzompa es tranquila, soleada y abierta, con algunas de las mejores vistas del valle de Oaxaca que conocemos. Esta semana pasamos ahí una mañana.',
+    },
+    hero: {
+      src: `${ATZOMPA}/hero-plaza-sloped-wall-valley.jpg`,
+      width: 2000,
+      height: 1500,
+      alt: {
+        en: 'A long sloping stone wall beside a grassy plaza with a single tree, and mountains on the horizon under a deep blue sky',
+        es: 'Un largo muro de piedra en talud junto a una plaza de pasto con un árbol, y montañas en el horizonte bajo un cielo azul intenso',
+      },
+      caption: { en: 'One of the plazas at Atzompa, with the valley beyond.', es: 'Una de las plazas de Atzompa, con el valle al fondo.' },
+    },
+    blocks: [
+      { type: 'heading', text: { en: 'The road up', es: 'El camino de subida' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "Atzompa sits on top of a hill on the northwest side of the city, above the village of Santa María Atzompa, which is famous for its green-glazed pottery. A paved road climbs the last stretch, and the higher it goes, the more of the valley opens up below: the city spread across the floor of the valley, and mountains in every direction.",
+          es: 'Atzompa está en lo alto de un cerro al noroeste de la ciudad, arriba del pueblo de Santa María Atzompa, famoso por su barro vidriado verde. Una carretera pavimentada sube el último tramo, y entre más sube, más se abre el valle abajo: la ciudad extendida en el fondo del valle y montañas por todos lados.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/road-up-the-hill.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A quiet paved road curving along a dry hillside, with mountains and the valley in the distance',
+            es: 'Una carretera pavimentada y tranquila que bordea un cerro seco, con montañas y el valle a lo lejos',
+          },
+          caption: { en: 'The last stretch of road up to the site.', es: 'El último tramo de carretera hacia la zona arqueológica.' },
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'From the entrance, an old stone path leads up through scrub and low trees to the ruins. It\'s a short walk, but it\'s uphill and there\'s little shade, so take it slowly and stop for the views.',
+          es: 'Desde la entrada, un viejo camino de piedra sube entre matorrales y árboles bajos hasta las ruinas. Es una caminata corta, pero de subida y con poca sombra, así que tómala con calma y detente a ver el paisaje.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/stone-path-up-to-the-site.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A narrow stone-paved path climbing between green shrubs, with mountains ahead',
+            es: 'Un camino angosto empedrado que sube entre arbustos verdes, con montañas al frente',
+          },
+          caption: { en: 'The stone path from the entrance.', es: 'El camino de piedra desde la entrada.' },
+        },
+      },
+
+      { type: 'heading', text: { en: 'A city that watched the valley', es: 'Una ciudad que vigilaba el valle' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "Atzompa was a Zapotec city, closely tied to Monte Albán on the neighboring hill. The signs at the site explain why it was built up here: from the top you can see the routes in and out of the valley, including the way toward Etla and the Mixteca, so whoever held this hill could keep watch over who came and went. Standing on the platforms, it's easy to understand. The whole valley is laid out in front of you.",
+          es: 'Atzompa fue una ciudad zapoteca, muy ligada a Monte Albán, en el cerro vecino. Los letreros de la zona explican por qué se construyó aquí arriba: desde la cima se ven los caminos de entrada y salida del valle, incluido el rumbo hacia Etla y la Mixteca, así que quien dominaba este cerro podía vigilar quién llegaba y quién se iba. Parado en las plataformas, se entiende enseguida: todo el valle queda frente a ti.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/stone-platform-over-the-city.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'The corner of a stone platform on the hilltop, with the city and mountains spread out below',
+            es: 'La esquina de una plataforma de piedra en la cima del cerro, con la ciudad y las montañas abajo',
+          },
+          caption: { en: 'Stone platforms with the city below.', es: 'Plataformas de piedra con la ciudad abajo.' },
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          en: "The stone for all of this came from the hill itself. One of the signs is titled, roughly, \"building material under your feet\": the builders quarried the rock right here, shaped it, and set it with mud and lime. Another explains how the buildings were made to survive earthquakes, with broad sloping walls and solid stone fill, which is part of why so much of Atzompa is still standing after so many centuries.",
+          es: 'La piedra de todo esto salió del mismo cerro. Uno de los letreros se titula "las canteras: material de construcción bajo tus pies": los constructores sacaban la roca aquí mismo, la labraban y la asentaban con lodo y cal. Otro explica cómo se pensaron los edificios para resistir los temblores, con muros anchos en talud y rellenos sólidos de piedra; por eso buena parte de Atzompa sigue en pie después de tantos siglos.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/sloped-stone-wall.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A long, sloping wall of fitted stones running into the distance beside a grassy plaza',
+            es: 'Un largo muro en talud de piedras acomodadas que se extiende junto a una plaza de pasto',
+          },
+          caption: { en: 'Sloping walls, built to stand up to earthquakes.', es: 'Muros en talud, pensados para resistir los temblores.' },
+        },
+      },
+
+      { type: 'heading', text: { en: 'Ball courts and stairways', es: 'Juegos de pelota y escalinatas' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "The highlight for us was the ball courts. They have the classic I-shape: a long, narrow playing alley between two sloping stone walls, opening into wider ends. Walking down the middle of one, with grass underfoot and the walls rising on both sides, you can almost picture the crowd on the slopes above.",
+          es: 'Lo que más nos gustó fueron los juegos de pelota. Tienen la forma clásica de I: un pasillo largo y angosto entre dos muros de piedra en talud, que se abre en los extremos. Al caminar por en medio, con pasto bajo los pies y los muros a ambos lados, casi puedes imaginar a la gente mirando desde arriba.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/ball-court.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'An I-shaped ball court: a grassy alley between two sloping stone walls on a hillside',
+            es: 'Un juego de pelota en forma de I: un pasillo de pasto entre dos muros de piedra en talud, en la ladera',
+          },
+          caption: { en: 'One of the ball courts.', es: 'Uno de los juegos de pelota.' },
+        },
+      },
+      {
+        type: 'paragraph',
+        text: {
+          en: 'Around the plazas, wide stone stairways lead up the platforms. Most areas are roped off to protect them, but the paths take you close enough to see how carefully each step and wall was fitted.',
+          es: 'Alrededor de las plazas, amplias escalinatas de piedra suben a las plataformas. Casi todo está acordonado para protegerlo, pero los senderos te llevan lo bastante cerca como para ver con qué cuidado se acomodó cada escalón y cada muro.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/grand-stairway.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A wide stone stairway climbing the side of a large platform, under a clear blue sky',
+            es: 'Una amplia escalinata de piedra que sube por un costado de una gran plataforma, bajo un cielo despejado',
+          },
+          caption: { en: 'A stairway up one of the main platforms.', es: 'Una escalinata en una de las plataformas principales.' },
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/plaza-tree-and-platform.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A grassy plaza with a lone tree in front of a long stone platform and distant hills',
+            es: 'Una plaza de pasto con un árbol solitario frente a una larga plataforma de piedra y cerros a lo lejos',
+          },
+          caption: { en: 'Plenty of open space, and very few people.', es: 'Mucho espacio abierto y muy poca gente.' },
+        },
+      },
+
+      { type: 'heading', text: { en: 'Flowers among the stones', es: 'Flores entre las piedras' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "In early December the rains are over, the grass is still green, and the site is dotted with flowers. In the middle of one plaza, a small twisted tree was covered in big white trumpet-shaped blossoms, bright against the blue sky.",
+          es: 'A principios de diciembre ya pasaron las lluvias, el pasto sigue verde y la zona está salpicada de flores. En medio de una plaza, un arbolito retorcido estaba cubierto de grandes flores blancas en forma de trompeta, brillantes contra el cielo azul.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/flowering-tree-in-plaza.jpg`,
+          width: 1500,
+          height: 2000,
+          alt: {
+            en: 'A small, twisted tree with white flowers standing alone in a grassy plaza',
+            es: 'Un arbolito retorcido con flores blancas, solo en medio de una plaza de pasto',
+          },
+          caption: { en: 'A flowering tree in the middle of a plaza.', es: 'Un árbol en flor en medio de una plaza.' },
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/white-flowers-close-up.jpg`,
+          width: 1500,
+          height: 2000,
+          alt: {
+            en: 'Close-up of white trumpet-shaped flowers among bare grey branches',
+            es: 'Acercamiento de flores blancas en forma de trompeta entre ramas grises',
+          },
+          caption: { en: 'Up close.', es: 'De cerca.' },
+        },
+      },
+
+      { type: 'heading', text: { en: 'The views', es: 'Las vistas' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "Wherever you stand at Atzompa, the view is the other half of the visit. On one side the city fills the valley floor; on the other, folds of dry hills roll away toward the mountains. From the lower terraces, where the foundations of old houses are laid out in neat stone rectangles, the horizon seems to go on forever.",
+          es: 'Donde sea que te pares en Atzompa, la vista es la otra mitad de la visita. De un lado, la ciudad llena el fondo del valle; del otro, los cerros secos se pliegan hasta las montañas. Desde las terrazas bajas, donde los cimientos de las antiguas casas forman rectángulos de piedra, el horizonte parece no acabar.',
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/house-foundations-mountain-view.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'Low stone foundations of ancient rooms on a hilltop, with mountains and a sunlit sky behind',
+            es: 'Cimientos bajos de piedra de antiguas habitaciones en la cima, con montañas y cielo soleado al fondo',
+          },
+          caption: { en: 'Foundations of old houses, and the mountains beyond.', es: 'Cimientos de casas antiguas y las montañas al fondo.' },
+        },
+      },
+      {
+        type: 'image',
+        image: {
+          src: `${ATZOMPA}/valley-view-from-the-hill.jpg`,
+          width: 2000,
+          height: 1500,
+          alt: {
+            en: 'A wide view over the Oaxaca valley and city from a dry hillside, with mountain ranges on the horizon',
+            es: 'Una vista amplia del valle y la ciudad de Oaxaca desde un cerro seco, con sierras en el horizonte',
+          },
+          caption: { en: 'The Oaxaca valley from Atzompa.', es: 'El valle de Oaxaca desde Atzompa.' },
+        },
+      },
+
+      { type: 'heading', text: { en: 'Practical details', es: 'Datos prácticos' } },
+      {
+        type: 'list',
+        items: [
+          {
+            en: '**Getting there:** Atzompa is on the northwest edge of the city, above the village of Santa María Atzompa. From San Felipe del Agua it\'s a short drive across town, and the last stretch is a paved road up the hill.',
+            es: '**Cómo llegar:** Atzompa está en la orilla noroeste de la ciudad, arriba del pueblo de Santa María Atzompa. Desde San Felipe del Agua es un trayecto corto cruzando la ciudad, y el último tramo es una carretera pavimentada que sube el cerro.',
+          },
+          {
+            en: '**When to go:** Mornings are best. It\'s cooler, the light is clear, and you\'ll likely have the place almost to yourself. Check the opening hours before you go.',
+            es: '**Cuándo ir:** Lo mejor es en la mañana: hace menos calor, la luz es clara y probablemente tendrás el lugar casi para ti. Revisa el horario antes de ir.',
+          },
+          {
+            en: '**What to bring:** Water, a hat and sunscreen, as there\'s very little shade. Wear comfortable shoes for stone paths and some uphill walking, and bring cash for the entrance fee.',
+            es: '**Qué llevar:** Agua, sombrero y bloqueador, porque hay muy poca sombra. Zapatos cómodos para caminos de piedra y algo de subida, y efectivo para la entrada.',
+          },
+          {
+            en: '**Make it a half day:** Combine the visit with a stop in Santa María Atzompa to see the green-glazed pottery the village is known for.',
+            es: '**Aprovecha la mañana:** Combina la visita con una parada en Santa María Atzompa para ver el barro vidriado verde por el que es conocido el pueblo.',
+          },
+        ],
+      },
+
+      { type: 'heading', text: { en: 'Closing', es: 'Para cerrar' } },
+      {
+        type: 'paragraph',
+        text: {
+          en: "Atzompa is the kind of place that makes you slow down: big sky, old stone, wind in the grass and the whole valley below. If Monte Albán is on your list, consider giving its quieter neighbor a morning too. You might find it's the one you remember.",
+          es: 'Atzompa es de esos lugares que te hacen bajar el ritmo: cielo amplio, piedra antigua, viento en el pasto y todo el valle abajo. Si Monte Albán está en tu lista, considera dedicarle también una mañana a su vecino más tranquilo. Puede que sea el que más recuerdes.',
+        },
+      },
+      {
+        type: 'cta',
+        heading: { en: 'Want to visit Atzompa?', es: '¿Quieres conocer Atzompa?' },
+        text: {
+          en: 'Book our Atzompa + Monte Albán tour: Atzompa in the morning, a stop for lunch, then Monte Albán, and back to La Casa, for only a little more than a Monte Albán round trip. Rides to Atzompa alone are available too.',
+          es: 'Reserva nuestro tour Atzompa + Monte Albán: Atzompa por la mañana, una parada para comer, luego Monte Albán y de regreso a La Casa, por solo un poco más que el viaje redondo a Monte Albán. También hay traslados solo a Atzompa.',
+        },
+        label: { en: 'Book the tour', es: 'Reserva el tour' },
+        href: '/rides?book=atzompa_monte_alban',
+      },
+    ],
+  },
+  {
     slug: 'llano-grande',
     date: '2026-11-25',
+    gallery: GALLERY_IMAGES.llanoGrande,
     title: {
       en: 'Llano Grande: Pine Forests, Mountain Air, and a Fire at the End of the Day',
       es: 'Llano Grande: bosque de pinos, aire de montaña y una chimenea al final del día',

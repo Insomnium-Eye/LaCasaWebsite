@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import useUsdToMxn from '@/hooks/useUsdToMxn';
-import { TRANSPORT_DESTINATIONS, TransportDestination, getDestination, oneWayPriceMxn, tripPriceMxn } from '@/lib/transportPricing';
+import { TRANSPORT_DESTINATIONS, TransportDestination, getDestination, isTour, oneWayPriceMxn, tripPriceMxn } from '@/lib/transportPricing';
 import TransportQuoteModal from './TransportQuoteModal';
 import TransportBookingModal from './TransportBookingModal';
 
@@ -37,6 +37,17 @@ export default function TransportationServices({ embedded = false }: { embedded?
     // Listed prices are the 1–2 passenger fares; the booking pop-up adjusts for group size.
     const oneWay = oneWayPriceMxn(dest, 1);
     const roundTrip = tripPriceMxn(dest, true, 1);
+    if (isTour(dest)) {
+      return (
+        <div className={compact ? '' : 'space-y-1'}>
+          <p className={`font-bold text-garden ${compact ? '' : 'text-2xl'}`}>
+            {mxn(roundTrip)} <span className="text-sm font-normal text-slate-500">{es ? 'tour completo' : 'whole tour'}</span>
+          </p>
+          {!es && <p className="text-xs text-slate-500">{usd(roundTrip)}</p>}
+          <p className="text-sm text-slate-600">{es ? 'Ida y vuelta desde La Casa' : 'Round trip from La Casa'}</p>
+        </div>
+      );
+    }
     return (
       <div className={compact ? '' : 'space-y-1'}>
         <p className={`font-bold text-garden ${compact ? '' : 'text-2xl'}`}>
@@ -106,7 +117,7 @@ export default function TransportationServices({ embedded = false }: { embedded?
                 <div className="flex items-start justify-between gap-3 mb-4">
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 mb-1">{dest.name[lang]}</h3>
-                    <p className="text-sm text-slate-600">⏱️ {dest.duration[lang]} {es ? 'de ida' : 'one way'}</p>
+                    <p className="text-sm text-slate-600">⏱️ {dest.duration[lang]} {dest.tour ? (es ? 'en total' : 'in total') : es ? 'de ida' : 'one way'}</p>
                   </div>
                   <span className="text-3xl">{dest.emoji}</span>
                 </div>

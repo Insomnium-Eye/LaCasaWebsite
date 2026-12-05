@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import useUsdToMxn from '@/hooks/useUsdToMxn';
 import DateInput from '@/components/DateInput';
-import { MAX_PASSENGERS, TransportDestination, formatMxnWithUsd, oneWayPriceMxn, passengerTier, tripPriceMxn } from '@/lib/transportPricing';
+import { MAX_PASSENGERS, TransportDestination, formatMxnWithUsd, isTour, oneWayPriceMxn, passengerTier, tripPriceMxn } from '@/lib/transportPricing';
 import { startTransportCheckout } from '@/lib/transportCheckout';
 import PhoneInput from '@/components/PhoneInput';
 
@@ -36,8 +36,10 @@ export default function TransportBookingModal({ destination, onClose }: Props) {
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
+  const tour = isTour(destination);
+  const roundTrip = tour || form.roundTrip;
   const oneWayMxn = oneWayPriceMxn(destination, form.passengers);
-  const totalMxn = tripPriceMxn(destination, form.roundTrip, form.passengers);
+  const totalMxn = tripPriceMxn(destination, roundTrip, form.passengers);
   const tier = passengerTier(form.passengers);
   const formatPrice = (mxn: number) => formatMxnWithUsd(mxn, language, rate);
   const minDatetime = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -50,7 +52,7 @@ export default function TransportBookingModal({ destination, onClose }: Props) {
       destinationId: destination.id,
       datetime: form.datetime,
       passengers: form.passengers,
-      roundTrip: form.roundTrip,
+      roundTrip,
       notes: form.notes || undefined,
       language,
       name: form.name,
@@ -117,8 +119,10 @@ export default function TransportBookingModal({ destination, onClose }: Props) {
             <div>
               <label className="mb-1.5 block text-sm font-semibold text-slate-900">{es ? 'Tipo de viaje' : 'Trip type'}</label>
               <label className="flex h-[44px] cursor-pointer items-center gap-2 rounded-lg border-2 border-slate-300 bg-slate-50 px-4">
-                <input type="checkbox" checked={form.roundTrip} onChange={(e) => set('roundTrip', e.target.checked)} disabled={loading} className="h-4 w-4" />
-                <span className="select-none text-sm">{es ? 'Ida y vuelta (10% desc.)' : 'Round trip (10% off)'}</span>
+                <input type="checkbox" checked={roundTrip} onChange={(e) => set('roundTrip', e.target.checked)} disabled={loading || tour} className="h-4 w-4" />
+                <span className="select-none text-sm">
+                  {tour ? (es ? 'Tour ida y vuelta' : 'Round-trip tour') : es ? 'Ida y vuelta (10% desc.)' : 'Round trip (10% off)'}
+                </span>
               </label>
             </div>
             <div className="sm:col-span-2">
@@ -140,7 +144,7 @@ export default function TransportBookingModal({ destination, onClose }: Props) {
               <span>{es ? `Tarifa para ${tier.min}–${tier.max} pasajeros` : `Fare for ${tier.min}–${tier.max} passengers`}</span>
               <span>{tier.multiplier === 1 ? (es ? 'Tarifa base' : 'Base fare') : `+${Math.round((tier.multiplier - 1) * 100)}%`}</span>
             </div>
-            {form.roundTrip && (
+            {roundTrip && (
               <>
                 <div className="flex justify-between text-sm text-slate-700">
                   <span>{es ? 'Ida × 2' : 'One way × 2'}</span>
@@ -148,11 +152,17 @@ export default function TransportBookingModal({ destination, onClose }: Props) {
                 </div>
                 <div className="flex justify-between text-sm text-green-700">
                   <span>{es ? 'Descuento ida y vuelta' : 'Round-trip discount'}</span>
-                  <span>−{formatPrice(oneWayMxn * 2 - totalMxn)}</span>
+                  <span>−{formatPrice(oneWayMxn * 2 - (totalMxn - (destination.tour?.extraMxn ?? 0)))}</span>
                 </div>
+                {destination.tour && (
+                  <div className="flex justify-between text-sm text-slate-700">
+                    <span>{es ? 'Segunda zona arqueológica y parada para comer' : 'Second site and lunch stop'}</span>
+                    <span>+{formatPrice(destination.tour.extraMxn)}</span>
+                  </div>
+                )}
               </>
             )}
-            <div className={`flex justify-between font-semibold text-slate-900 ${form.roundTrip ? 'mt-1 border-t border-garden/30 pt-2' : ''}`}>
+            <div className={`flex justify-between font-semibold text-slate-900 ${roundTrip ? 'mt-1 border-t border-garden/30 pt-2' : ''}`}>
               <span>Total</span>
               <span>{formatPrice(totalMxn)}</span>
             </div>

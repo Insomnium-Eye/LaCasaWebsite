@@ -165,8 +165,11 @@ export const translations = {
         exterior: "Exterior",
         mainRoom: "Main Room",
         bungalow1: "Bungalow 1",
-        bungalow2: "Bungalow 2"
+        bungalow2: "Bungalow 2",
+        llanoGrande: "Llano Grande",
+        atzompa: "Atzompa"
       },
+      tripsLabel: "Day trips",
       empty: "Select at least one area to see photos."
     },
     book: {
@@ -780,8 +783,11 @@ export const translations = {
         exterior: "Exterior",
         mainRoom: "Habitación Principal",
         bungalow1: "Bungalow 1",
-        bungalow2: "Bungalow 2"
+        bungalow2: "Bungalow 2",
+        llanoGrande: "Llano Grande",
+        atzompa: "Atzompa"
       },
+      tripsLabel: "Excursiones",
       empty: "Selecciona al menos un área para ver fotos."
     },
     book: {

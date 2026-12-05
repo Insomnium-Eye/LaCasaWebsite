@@ -30,11 +30,21 @@ export const PASSENGER_TIERS = [
 export const passengerTier = (passengers: number) =>
   PASSENGER_TIERS.find((t) => passengers >= t.min && passengers <= t.max) ?? PASSENGER_TIERS[PASSENGER_TIERS.length - 1];
 
+/** What the Atzompa + Monte Albán tour costs on top of a Monte Albán round trip (about $10 USD). */
+export const COMBO_TOUR_EXTRA_MXN = 200;
+
 export interface TransportDestination {
   id: string;
   emoji: string;
   /** Approximate one-way road distance from the property. */
   distanceKm: number;
+  /** Charge the same fares as this destination instead of pricing by distance. */
+  priceAs?: string;
+  /**
+   * A fixed tour rather than a transfer: always a round trip from the property,
+   * priced as `priceAs`'s round trip plus `extraMxn`.
+   */
+  tour?: { extraMxn: number };
   name: { en: string; es: string };
   description: { en: string; es: string };
   duration: { en: string; es: string };
@@ -80,6 +90,31 @@ export const TRANSPORT_DESTINATIONS: TransportDestination[] = [
     name: { en: 'Monte Albán (Archaeological Site)', es: 'Monte Albán (Zona Arqueológica)' },
     description: { en: 'UNESCO World Heritage ruins with panoramic views.', es: 'Zona arqueológica Patrimonio de la Humanidad con vistas panorámicas.' },
     duration: { en: '25–40 min', es: '25–40 min' },
+  },
+  {
+    id: 'atzompa',
+    emoji: '🏛️',
+    distanceKm: 12,
+    priceAs: 'monte_alban',
+    name: { en: 'Atzompa (Archaeological Site)', es: 'Atzompa (Zona Arqueológica)' },
+    description: {
+      en: 'Quiet Zapotec hilltop city with ball courts and wide views of the valley. Allow about an hour at the site.',
+      es: 'Tranquila ciudad zapoteca en lo alto de un cerro, con juegos de pelota y grandes vistas del valle. Calcula una hora en la zona.',
+    },
+    duration: { en: '20–35 min', es: '20–35 min' },
+  },
+  {
+    id: 'atzompa_monte_alban',
+    emoji: '🗺️',
+    distanceKm: 14,
+    priceAs: 'monte_alban',
+    tour: { extraMxn: COMBO_TOUR_EXTRA_MXN },
+    name: { en: 'Tour: Atzompa + Monte Albán', es: 'Tour: Atzompa + Monte Albán' },
+    description: {
+      en: 'Atzompa first, then a lunch stop (meal not included), then Monte Albán, and back to La Casa. Only a little more than a Monte Albán round trip.',
+      es: 'Primero Atzompa, luego una parada para comer (comida no incluida), después Monte Albán y de regreso a La Casa. Solo un poco más que el viaje redondo a Monte Albán.',
+    },
+    duration: { en: 'About 3 hrs', es: 'Aprox. 3 hrs' },
   },
   {
     id: 'arbol_tule',
@@ -140,9 +175,14 @@ export const getDestination = (id: string) =>
 
 const roundUpToTen = (mxn: number) => Math.ceil(mxn / 10) * 10;
 
-/** One-way price in MXN for 1–2 passengers (the distance-based base fare). */
-const baseOneWayMxn = (dest: TransportDestination) =>
-  dest.id === 'airport' ? AIRPORT_PRICE_MXN : dest.distanceKm * PRICE_PER_KM_MXN;
+/** One-way price in MXN for 1–2 passengers (the distance-based base fare, or that of `priceAs`). */
+const baseOneWayMxn = (dest: TransportDestination): number => {
+  const priced = (dest.priceAs && getDestination(dest.priceAs)) || dest;
+  return priced.id === 'airport' ? AIRPORT_PRICE_MXN : priced.distanceKm * PRICE_PER_KM_MXN;
+};
+
+/** Tours are always a round trip from the property. */
+export const isTour = (dest: TransportDestination) => Boolean(dest.tour);
 
 /**
  * One-way price in MXN for a group size, rounded up to the nearest 10 pesos.
@@ -152,9 +192,10 @@ const baseOneWayMxn = (dest: TransportDestination) =>
 export const oneWayPriceMxn = (dest: TransportDestination, passengers: number) =>
   roundUpToTen(baseOneWayMxn(dest) * passengerTier(passengers).multiplier);
 
-/** Total trip price in MXN. */
+/** Total trip price in MXN. Tours ignore `roundTrip`: they're always round trips, plus the tour's extra. */
 export const tripPriceMxn = (dest: TransportDestination, roundTrip: boolean, passengers: number) => {
   const oneWay = oneWayPriceMxn(dest, passengers);
+  if (dest.tour) return roundUpToTen(oneWay * 2 * (1 - ROUND_TRIP_DISCOUNT)) + dest.tour.extraMxn;
   return roundTrip ? roundUpToTen(oneWay * 2 * (1 - ROUND_TRIP_DISCOUNT)) : oneWay;
 };
 

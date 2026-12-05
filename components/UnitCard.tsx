@@ -2,7 +2,7 @@
 
 import { Unit, LEASE_TIERS } from '../data/units';
 import { useLanguage } from '../contexts/LanguageContext';
-import useAvailability, { Availability } from '../hooks/useAvailability';
+import useAvailability, { Availability, availabilityLabel } from '../hooks/useAvailability';
 import useUsdToMxn from '../hooks/useUsdToMxn';
 import NightlyPrice from './NightlyPrice';
 import StayBookingButtons from './StayBookingButtons';
@@ -14,13 +14,14 @@ interface Props {
   showDetails?: boolean;
 }
 
-function AvailBadge({ label }: { label: string | null }) {
+function AvailBadge({ value, language }: { value: string | null; language: string }) {
+  const label = availabilityLabel(value, language);
   if (!label) return <span className="text-xs text-slate-500">—</span>;
-  const isNow = /now/i.test(label);
+  const isNow = label.now;
   return (
     <span className={`flex items-center gap-1 text-xs font-semibold whitespace-nowrap ${isNow ? 'text-green-300' : 'text-amber-300'}`}>
       <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${isNow ? 'bg-green-400' : 'bg-amber-400'}`} />
-      {label}
+      {label.text}
     </span>
   );
 }
@@ -78,7 +79,7 @@ export default function UnitCard({ unit, onSelect, onInquire, showDetails }: Pro
             </p>
             {loading
               ? <span className="text-xs text-slate-600">{es ? 'cargando…' : 'loading…'}</span>
-              : <AvailBadge label={availability?.nightly ?? null} />
+              : <AvailBadge value={availability?.nightly ?? null} language={language} />
             }
           </div>
           <NightlyPrice slug={unit.slug} />
@@ -106,21 +107,21 @@ export default function UnitCard({ unit, onSelect, onInquire, showDetails }: Pro
                 >
                   <div className="flex items-center gap-2">
                     <span className={`w-20 shrink-0 ${isAnnual ? 'text-amber-200 font-semibold' : 'text-slate-400'}`}>
-                      {tier.label}
+                      {es ? tier.labelEs : tier.label}
                     </span>
                     <span className={`flex-1 font-semibold ${isAnnual ? 'text-white' : 'text-slate-300'}`}>
                       {es
-                        ? <>${mxn.toLocaleString()} <span className="font-normal text-slate-500">MXN/mo</span></>
+                        ? <>${mxn.toLocaleString()} <span className="font-normal text-slate-500">MXN/mes</span></>
                         : <>${rate > 0 ? Math.floor(mxn / rate).toLocaleString() : '—'} <span className="font-normal text-slate-500">USD/mo</span></>
                       }
                     </span>
                     <span className={`shrink-0 font-semibold ${isAnnual ? 'text-amber-300' : 'text-slate-500'}`}>
-                      {tier.badge}
+                      {es ? tier.badgeEs : tier.badge}
                     </span>
                   </div>
                   {!loading && (
                     <div className="pl-20">
-                      <AvailBadge label={tierAvail} />
+                      <AvailBadge value={tierAvail} language={language} />
                     </div>
                   )}
                 </div>

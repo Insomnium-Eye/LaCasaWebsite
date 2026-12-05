@@ -93,11 +93,11 @@ export default function BookPage() {
               const isAnnual = tier.multiplier === 1;
               return (
                 <div key={tier.label} className={`flex items-center gap-3 ${isAnnual ? 'pt-2 border-t border-amber-700/40 font-semibold text-amber-100' : 'text-amber-200'}`}>
-                  <span className="w-28 shrink-0 text-xs">{tier.label}</span>
+                  <span className="w-28 shrink-0 text-xs">{language === "es" ? tier.labelEs : tier.label}</span>
                   <span className="flex-1">
                     ${mxn.toLocaleString()} MXN
                     <span className="ml-1 text-xs font-normal text-amber-300/70">(~${usd} USD)</span>
-                    <span className="ml-1 text-xs font-normal text-amber-400/70">/ mo</span>
+                    <span className="ml-1 text-xs font-normal text-amber-400/70">{language === "es" ? "/ mes" : "/ mo"}</span>
                   </span>
                   <span className={`shrink-0 text-xs font-semibold ${isAnnual ? 'text-amber-300' : 'text-amber-400/60'}`}>
                     {tier.badge}

@@ -6,7 +6,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import useUsdToMxn from '../hooks/useUsdToMxn';
 import NightlyPrice from './NightlyPrice';
 import StayBookingButtons from './StayBookingButtons';
-import useAvailability, { Availability } from '../hooks/useAvailability';
+import useAvailability, { Availability, availabilityLabel } from '../hooks/useAvailability';
 import LeaseApplicationModal from './LeaseApplicationModal';
 
 interface UnitModalProps {
@@ -19,6 +19,7 @@ export default function UnitModal({ unit, onClose }: UnitModalProps) {
   const es = language === 'es';
   const { rate } = useUsdToMxn();
   const { availability, loading: availLoading } = useAvailability(unit?.slug ?? '');
+  const nightlyLabel = availabilityLabel(availability?.nightly ?? null, language);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showApply, setShowApply] = useState(false);
 
@@ -114,10 +115,10 @@ export default function UnitModal({ unit, onClose }: UnitModalProps) {
                 </p>
                 {availLoading
                   ? <span className="text-xs text-slate-400">—</span>
-                  : availability?.nightly
-                    ? <span className={`flex items-center gap-1 text-xs font-semibold ${/now/i.test(availability.nightly) ? 'text-green-600' : 'text-amber-600'}`}>
-                        <span className={`h-1.5 w-1.5 rounded-full ${/now/i.test(availability.nightly) ? 'bg-green-500' : 'bg-amber-500'}`} />
-                        {availability.nightly}
+                  : nightlyLabel
+                    ? <span className={`flex items-center gap-1 text-xs font-semibold ${nightlyLabel.now ? 'text-green-600' : 'text-amber-600'}`}>
+                        <span className={`h-1.5 w-1.5 rounded-full ${nightlyLabel.now ? 'bg-green-500' : 'bg-amber-500'}`} />
+                        {nightlyLabel.text}
                       </span>
                     : null
                 }
@@ -140,8 +141,8 @@ export default function UnitModal({ unit, onClose }: UnitModalProps) {
                   const mxn = Math.round(unit.monthlyRateMXN * tier.multiplier);
                   const usd = rate > 0 ? Math.floor(mxn / rate).toLocaleString() : '—';
                   const isAnnual = tier.multiplier === 1;
-                  const tierAvail = availability?.[tier.availKey as keyof Availability] ?? null;
-                  const isNow = tierAvail ? /now/i.test(tierAvail) : false;
+                  const tierAvail = availabilityLabel(availability?.[tier.availKey as keyof Availability] ?? null, language);
+                  const isNow = tierAvail?.now ?? false;
                   return (
                     <div
                       key={tier.label}
@@ -149,23 +150,23 @@ export default function UnitModal({ unit, onClose }: UnitModalProps) {
                     >
                       <div className="flex items-center gap-3">
                         <span className={`w-24 shrink-0 text-xs ${isAnnual ? 'text-amber-800' : 'text-slate-500'}`}>
-                          {tier.label}
+                          {es ? tier.labelEs : tier.label}
                         </span>
                         <span className={`flex-1 ${isAnnual ? 'text-slate-900' : 'text-slate-700'}`}>
                           {es
-                            ? <>${mxn.toLocaleString()} <span className={`text-xs font-normal ${isAnnual ? 'text-slate-500' : 'text-slate-400'}`}>MXN/mo</span></>
+                            ? <>${mxn.toLocaleString()} <span className={`text-xs font-normal ${isAnnual ? 'text-slate-500' : 'text-slate-400'}`}>MXN/mes</span></>
                             : <>${usd} <span className={`text-xs font-normal ${isAnnual ? 'text-slate-500' : 'text-slate-400'}`}>USD/mo</span></>
                           }
                         </span>
                         <span className={`shrink-0 text-xs font-semibold ${isAnnual ? 'text-amber-600' : 'text-slate-400'}`}>
-                          {tier.badge}
+                          {es ? tier.badgeEs : tier.badge}
                         </span>
                       </div>
                       {!availLoading && tierAvail && (
                         <div className="pl-24 mt-0.5">
                           <span className={`flex items-center gap-1 text-xs font-semibold ${isNow ? 'text-green-600' : 'text-amber-600'}`}>
                             <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${isNow ? 'bg-green-500' : 'bg-amber-500'}`} />
-                            {tierAvail}
+                            {tierAvail.text}
                           </span>
                         </div>
                       )}

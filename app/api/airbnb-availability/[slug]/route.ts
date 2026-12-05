@@ -32,15 +32,21 @@ function addDays(date: Date, days: number): Date {
   return new Date(date.getTime() + days * 864e5);
 }
 
-function fmt(date: Date): string {
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-}
+const isoDay = (date: Date) => date.toISOString().slice(0, 10);
 
 /**
- * Find the first date from which `minDays` consecutive days are fully unblocked.
- * Candidates: today, and every booking end-date (the next "open" moment after each block).
+ * Airbnb only exports 12 months of calendar, and marks the days at the edge of
+ * that window "Not available". Those aren't bookings: ignore blocks that start
+ * this far ahead, or every 12-month lease would look unavailable until next year.
  */
-function firstAvailable(events: { start: Date; end: Date }[], minDays: number, today: Date): string {
+const CALENDAR_HORIZON_DAYS = 360;
+
+/**
+ * The first date from which `minDays` consecutive days are free: 'now', a
+ * YYYY-MM-DD date, or null if there's none. Candidates are today and the end
+ * of each block (the next moment the unit opens up).
+ */
+function firstAvailable(events: { start: Date; end: Date }[], minDays: number, today: Date): string | null {
   const candidates = [today, ...events.map(e => e.end)]
     .filter(d => d >= today)
     .sort((a, b) => a.getTime() - b.getTime());
@@ -49,18 +55,19 @@ function firstAvailable(events: { start: Date; end: Date }[], minDays: number, t
     const to = addDays(from, minDays);
     const blocked = events.some(e => e.start < to && e.end > from);
     if (!blocked) {
-      return from <= today ? 'Available now' : `Available ${fmt(from)}`;
+      return from <= today ? 'now' : isoDay(from);
     }
   }
 
-  return 'Contact us for dates';
+  return null;
 }
 
 function computeAvailability(events: { start: Date; end: Date }[]) {
   const now = new Date();
   const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
-  // Only consider future-relevant blocks
-  const future = events.filter(e => e.end > today);
+  // Only blocks that matter: not over yet, and not the edge of Airbnb's 12-month window.
+  const horizon = addDays(today, CALENDAR_HORIZON_DAYS);
+  const future = events.filter(e => e.end > today && e.start < horizon);
 
   return {
     nightly:     firstAvailable(future, 1,   today),
@@ -81,9 +88,7 @@ export async function GET(
 
   if (!icalUrl) {
     return NextResponse.json({
-      nightly: 'Add iCal URL to see', oneToThree: 'Add iCal URL to see',
-      threeToSix: 'Add iCal URL to see', sixToTwelve: 'Add iCal URL to see',
-      annual: 'Add iCal URL to see', configured: false,
+      nightly: null, oneToThree: null, threeToSix: null, sixToTwelve: null, annual: null, configured: false,
     });
   }
 
